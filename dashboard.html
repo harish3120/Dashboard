@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brightlane Software</title>
+<style>
+:root{--bg:#eef1f5;--sf:#fff;--ink:#1b2530;--mut:#596778;--ln:#d2d9e1;--bar:#23364b;--bi:#fff;--ac:#0b6bcb;--ai:#fff;--soft:#e8f1fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10161d;--sf:#1a232d;--ink:#e5ebf1;--mut:#9aa9b8;--ln:#2d3a47;--bar:#0a0f14;--ac:#4aa3ff;--ai:#06182b;--soft:#1f3042}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10161d;--sf:#1a232d;--ink:#e5ebf1;--mut:#9aa9b8;--ln:#2d3a47;--bar:#0a0f14;--ac:#4aa3ff;--ai:#06182b;--soft:#1f3042}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+header{background:var(--sf);border-bottom:1px solid var(--ln)}
+.top{display:flex;gap:14px;align-items:center;padding:14px 0 6px;flex-wrap:wrap}
+.logo{width:56px;height:56px;flex:none}
+.brand{flex:1;min-width:190px}.brand h1{margin:0;font-size:23px;line-height:1.2}.brand p{margin:0;color:var(--mut);font-size:14px}
+.lang{display:flex;gap:5px}.lang button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:3px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.quick{display:flex;justify-content:flex-end;gap:14px;font-size:13px;color:var(--mut);padding-bottom:8px;flex-wrap:wrap}
+nav.m{background:var(--bar);color:var(--bi)}nav.m .w{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+nav.m a{padding:12px 14px;font-size:14px}nav.m a.on{background:rgba(255,255,255,.16)}
+nav.m form{margin-left:auto;padding:6px 0}nav.m input{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--ln);border-radius:3px;background:var(--sf);color:var(--ink);width:170px}
+.hero{margin:18px 0;border-radius:6px;overflow:hidden;position:relative;background:linear-gradient(120deg,#0b3d75,#1478d4);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:230px}
+.hero div{padding:26px 30px}.hero h2{margin:0 0 8px;font-size:30px;line-height:1.15}.hero p{margin:0 0 16px;opacity:.92;max-width:46ch}
+.hero svg{width:100%;height:100%;display:block}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:14px;margin-bottom:16px}
+.bar{background:var(--bar);color:var(--bi);padding:7px 12px;font-weight:600;font-size:15px;border-radius:3px;margin:0 0 12px}
+.story{display:grid;grid-template-columns:190px 1fr;gap:16px}.story svg,.tile svg,.pc svg{width:100%;display:block;border-radius:4px;border:1px solid var(--ln)}
+.story p{margin:0 0 10px;color:var(--mut)}
+.btn{font:inherit;font-size:14px;padding:8px 22px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer;display:inline-block}
+.btn:hover{border-color:var(--ac);text-decoration:none}.btn.p{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.btns{display:flex;justify-content:center;gap:30px;margin:14px 0 18px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.tile small{display:block;margin-top:6px;font-size:11px;line-height:1.35;color:var(--mut)}
+.rv{border-bottom:1px solid var(--ln);padding:8px 0;color:var(--mut)}.rv:last-child{border:0}.rv b{color:var(--ink)}.st{color:#e8a200;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pc{border:1px solid var(--ln);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px}.pc h3{margin:0;font-size:17px}.pc ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}.pc .pr{font-weight:600;font-size:18px}
+.pc .btns{margin:auto 0 0;gap:8px;justify-content:flex-start}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--ln)}th{color:var(--mut);font-weight:600}
+.sc{overflow-x:auto}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input,select,textarea{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--ln);border-radius:3px;background:var(--sf);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tot{background:var(--soft);border-radius:4px;padding:12px;margin:14px 0;display:flex;justify-content:space-between;font-weight:600;font-size:17px}
+details{border-bottom:1px solid var(--ln);padding:9px 0}summary{cursor:pointer;font-weight:600}details p{margin:6px 0 0;color:var(--mut)}
+.ok{background:var(--soft);border-left:4px solid var(--ac);padding:12px;border-radius:3px;margin-top:12px}
+.tl{border-left:3px solid var(--ac);margin:0;padding:0 0 0 14px;list-style:none}.tl li{margin-bottom:10px}.tl b{display:block}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;font-size:13px}.team i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;margin:0 auto 6px;color:#fff;font-style:normal;font-weight:600}
+.cd{text-align:center;font-weight:600;margin-bottom:10px}
+.vid{background:#0c1218;border-radius:4px 4px 0 0;aspect-ratio:16/9;position:relative;overflow:hidden;display:grid;place-items:center}
+.vid svg{position:absolute;inset:0;width:100%;height:100%}
+.pl{position:relative;width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);cursor:pointer;padding:0}
+.pl::after{content:"";position:absolute;left:15px;top:10px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.pl.on::after{border:0;left:12px;top:11px;width:14px;height:16px;border-left:4px solid #fff;border-right:4px solid #fff}
+.ctl{display:flex;align-items:center;gap:8px;background:#0c1218;color:#cbd5df;padding:6px 8px;border-radius:0 0 4px 4px;font-size:12px}
+.ctl i{flex:1;height:4px;background:#34424f;border-radius:2px;overflow:hidden}.ctl i u{display:block;height:100%;width:0;background:#4aa3ff}
+.sh{margin-top:10px;width:100%}.shp{display:none;margin-top:10px;font-size:13px}.shp.o{display:block}.shp input{margin-bottom:6px}
+.shp a{display:inline-block;margin:4px 10px 0 0;color:var(--ac)}
+.nl{list-style:none;margin:0;padding:0}.nl li{border-bottom:1px solid var(--ln)}.nl li:last-child{border:0}
+.nl a{display:block;padding:7px 4px}.nl a::before{content:"";display:inline-block;width:6px;height:6px;background:var(--ac);transform:rotate(45deg);margin-right:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--bar);color:var(--bi);padding:10px 16px;border-radius:4px;font-size:14px;display:none;z-index:20;max-width:90%}
+footer .strip{background:var(--bar);height:8px;margin-top:10px}footer .fl{display:flex;justify-content:center;gap:22px;padding:14px 0 4px;font-size:13px;flex-wrap:wrap}footer p{text-align:center;margin:0;padding-bottom:20px;font-size:12px;color:var(--mut)}
+@media (max-width:820px){.lay{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero svg{display:none}.tiles,.team{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr}.two{grid-template-columns:1fr}.quick{justify-content:flex-start}nav.m form{margin:0;width:100%}nav.m input{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <div class="top">
+   <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="Brightlane logo"><path d="M20 3l15 9v18l-15 9-15-9V12z" fill="var(--ac)"/><path d="M13 27l7-14 7 14M16.5 21h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="brand"><h1>Brightlane Software</h1><p>Planning, charting and sync tools for small teams</p></div>
+   <div class="lang" role="group" aria-label="Language"><button aria-pressed="true">EN</button><button>FR</button><button>DE</button><button>CN</button></div>
+  </div>
+  <div class="quick"><a href="#support">How It Works</a><a href="#products">Lane Suite</a><a href="#about">Our Story</a></div>
+ </div>
+ <nav class="m" aria-label="Main"><div class="w" id="nav"><form role="search" onsubmit="return srch(event)"><input id="q" type="search" placeholder="Search products" aria-label="Search products"></form></div></nav>
+</header>
+<div class="w"><div class="lay"><main id="view"></main>
+ <aside>
+  <div class="pn"><h2 class="bar cd" style="margin-bottom:12px">Social</h2>
+   <div class="vid"><svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="#12263d"/><g id="bars" fill="#4aa3ff"><rect x="30" y="50" width="14" height="30"/><rect x="52" y="38" width="14" height="42"/><rect x="74" y="28" width="14" height="52"/><rect x="96" y="42" width="14" height="38"/><rect x="118" y="20" width="14" height="60"/></g></svg><button class="pl" id="pl" aria-label="Play product tour"></button></div>
+   <div class="ctl"><span id="tm">0:00</span><i><u id="pg"></u></i><span>0:42</span></div>
+   <button class="btn sh" onclick="document.getElementById('shp').classList.toggle('o')">Share &amp; Links</button>
+   <div class="shp" id="shp"><input id="lk" readonly aria-label="Page link"><button class="btn" onclick="cp()">Copy link</button><br><a href="#support">Watch tutorials</a><a href="#about">Follow our blog</a><a href="#home">Newsletter</a></div>
+  </div>
+  <div class="pn"><h2 class="bar cd">Navigate</h2>
+   <ul class="nl"><li><a href="#download">Release notes</a></li><li><a href="#support">Documentation</a></li><li><a href="#support">Community forum</a></li><li><a href="#about">Careers</a></li><li><a href="#about">Press kit</a></li><li><a href="#support">Contact us</a></li></ul>
+  </div>
+ </aside>
+</div></div>
+<footer><div class="strip"></div><div class="fl"><a href="#home">Home</a><a href="#products">Products</a><a href="#about">Privacy</a><a href="#about">Terms</a><a href="#home">Site Map</a><a href="#support">Links</a></div><p>Copyright © 2026 Brightlane Software. All rights reserved. Sample company for demonstration.</p></footer>
+<div class="toast" id="ts" role="status"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var P=[
+{id:'planner',n:'Lane Planner',h:212,k:1,pr:49,t:'Project planning',d:'Plan projects with timelines, tasks and shared calendars.',f:['Drag-and-drop timeline','Shared team calendar','Task dependencies']},
+{id:'charts',n:'Lane Charts',h:160,k:0,pr:79,t:'Reports and charts',d:'Turn spreadsheets into clean charts and live reports.',f:['40+ chart types','Excel and CSV import','One-click PDF export']},
+{id:'sync',n:'Lane Sync',h:28,k:2,pr:29,t:'File sync',d:'Keep project files in step across laptops and phones.',f:['Automatic background sync','Version history, 30 days','End-to-end encryption']}];
+var DL=[['Windows 10/11','4.2.1','86 MB'],['macOS 12 or later','4.2.1','92 MB'],['Linux (.deb / .rpm)','4.2.0','78 MB'],['iOS and Android','4.1.5','45 MB']];
+function art(h,k,w){var c='hsl('+h+' 60% 45%)',l='hsl('+h+' 60% 70%)',s='<svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="hsl('+h+' 45% 92%)"/>';
+if(k==0)s+='<rect x="25" y="60" width="22" height="45" fill="'+l+'"/><rect x="62" y="40" width="22" height="65" fill="'+c+'"/><rect x="99" y="25" width="22" height="80" fill="'+l+'"/><rect x="136" y="50" width="22" height="55" fill="'+c+'"/>';
+else if(k==1)s+='<rect x="20" y="22" width="80" height="14" rx="3" fill="'+c+'"/><rect x="50" y="48" width="100" height="14" rx="3" fill="'+l+'"/><rect x="90" y="74" width="90" height="14" rx="3" fill="'+c+'"/>';
+else if(k==2)s+='<circle cx="60" cy="60" r="28" fill="'+l+'"/><circle cx="110" cy="60" r="28" fill="'+c+'" opacity=".85"/><circle cx="150" cy="60" r="18" fill="'+l+'"/>';
+else s+='<circle cx="100" cy="60" r="38" fill="none" stroke="'+c+'" stroke-width="14"/><path d="M100 22a38 38 0 0 1 38 38" fill="none" stroke="'+l+'" stroke-width="14"/>';
+return s+'</svg>'}
+function stars(n){return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)}
+function prod(p,full){return '<div class="pc">'+art(p.h,p.k)+'<h3>'+p.n+'</h3><div style="color:var(--mut);font-size:13px">'+p.t+'</div><p style="margin:0">'+p.d+'</p><ul>'+p.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="pr">$'+p.pr+' <span style="font-size:13px;font-weight:400;color:var(--mut)">per seat</span></div><div class="btns"><a class="btn" href="#download">Download</a><a class="btn p" href="#buy" onclick="pick=\''+p.id+'\'">Purchase</a></div></div>'}
+var pick='planner',filt='';
+var pages={
+home:function(){return '<div class="hero"><div><h2>Plan it. Chart it. Keep it in sync.</h2><p>Lane Suite gives small teams three focused tools that work together, with one license and no setup.</p><a class="btn" href="#download" style="color:#0b3d75;background:#fff">Download free trial</a></div>'+art(212,3).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')+'</div>'+
+'<div class="pn"><h2 class="bar">Top Story: Lane Planner 4.2 is here</h2><div class="story">'+art(212,1)+'<div><p>Version 4.2 adds a rebuilt timeline view, dependency arrows and a shared calendar that updates as your team works.</p><p>Existing customers can update for free from inside the app. New to Brightlane? The 14-day trial includes every feature.</p></div></div><div class="btns"><a class="btn" href="#download">Download</a><a class="btn p" href="#buy">Purchase</a></div>'+
+'<h2 class="bar">A monthly newsletter brought to you by Brightlane Software</h2><div class="tiles">'+[['Vol 12, Issue 3','Timelines made simple',212,1],['Vol 12, Issue 2','Charts your boss will read',160,0],['Vol 12, Issue 1','Sync without surprises',28,2],['Vol 11, Issue 12','Year in review',280,3]].map(function(t){return '<div class="tile">'+art(t[2],t[3])+'<small><b>'+t[0].toUpperCase()+'</b><br>'+t[1]+'</small></div>'}).join('')+'</div>'+
+'<h3 style="margin:0 0 4px">User Reviews</h3><div class="rv"><span class="st">'+stars(5)+'</span> <b>Priya M., operations lead</b><br>We moved three projects over in a day. The timeline is the clearest we’ve used.</div><div class="rv"><span class="st">'+stars(4)+'</span> <b>Daniel R., freelance analyst</b><br>Charts import my Excel files without fuss. I’d like more themes.</div><div class="rv"><span class="st">'+stars(5)+'</span> <b>Mei L., studio owner</b><br>Support answered in under an hour and fixed my sync issue.</div></div>'},
+products:function(){var L=P.filter(function(p){return (p.n+p.t+p.d).toLowerCase().indexOf(filt)>-1});return '<div class="pn"><h2 class="bar">Products</h2>'+(filt?'<p>Showing results for “'+filt.replace(/</g,'')+'”. <a href="#products" onclick="filt=\'\';go()" style="color:var(--ac)">Clear</a></p>':'')+'<div class="grid">'+(L.length?L.map(prod).join(''):'<p>No products match your search.</p>')+'</div></div><div class="pn"><h2 class="bar">Compare plans</h2><div class="sc"><table><tr><th>Feature</th><th>Planner</th><th>Charts</th><th>Sync</th></tr><tr><td>Free 14-day trial</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Mobile app</td><td>Yes</td><td>View only</td><td>Yes</td></tr><tr><td>Works offline</td><td>Yes</td><td>Yes</td><td>Yes</td></tr><tr><td>Team seats</td><td>1–100</td><td>1–50</td><td>1–200</td></tr></table></div></div>'},
+download:function(){return '<div class="pn"><h2 class="bar">Download</h2><p>Every download is a 14-day trial with all features. Enter a license key after you buy to keep going.</p><label for="dp">Product</label><select id="dp">'+P.map(function(p){return '<option>'+p.n+'</option>'}).join('')+'</select><div class="sc" style="margin-top:12px"><table><tr><th>Platform</th><th>Version</th><th>Size</th><th></th></tr>'+DL.map(function(r,i){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><button class="btn p" onclick="dl('+i+')">Download</button></td></tr>'}).join('')+'</table></div></div><div class="pn"><h2 class="bar">System requirements</h2><ul><li>Windows 10 or later, macOS 12 or later, or Ubuntu 22.04</li><li>4 GB memory (8 GB recommended) and 500 MB free disk space</li><li>Internet connection for activation and sync</li></ul><h3>Release notes, 4.2.1</h3><ul><li>Faster timeline scrolling on large projects</li><li>Fixed a calendar sharing issue with some time zones</li><li>Improved CSV import for Lane Charts</li></ul></div>'},
+buy:function(){return '<div class="pn"><h2 class="bar">Buy Now</h2><form id="of" onsubmit="return ord(event)"><div class="two"><div><label for="bp">Product</label><select id="bp" onchange="tot()">'+P.map(function(p){return '<option value="'+p.id+'"'+(p.id==pick?' selected':'')+'>'+p.n+' ($'+p.pr+')</option>'}).join('')+'</select></div><div><label for="bs">Seats</label><input id="bs" type="number" min="1" max="200" value="1" oninput="tot()"></div></div><div class="two"><div><label for="bn">Full name</label><input id="bn" required></div><div><label for="be">Email</label><input id="be" type="email" required></div></div><label for="bc">Billing cycle</label><select id="bc" onchange="tot()"><option value="1">One-time license</option><option value="0.8">Annual plan (save 20%)</option></select><div class="tot"><span>Total</span><span id="bt"></span></div><button class="btn p" type="submit">Place order</button> <span style="font-size:13px;color:var(--mut)">Sample checkout. No payment is taken.</span></form><div id="oo"></div></div><div class="pn"><h2 class="bar">Our promise</h2><ul><li>30-day money-back guarantee</li><li>Free updates within each major version</li><li>Volume discounts from 25 seats. Contact us.</li></ul></div>'},
+support:function(){var q=[['How do I activate my license?','Open the app, choose Help, then Enter License Key, and paste the key from your order email.'],['Can I move my license to a new computer?','Yes. Deactivate it from Account, then activate it on the new device.'],['Where are my files stored?','Lane Planner and Lane Charts keep files on your device. Lane Sync stores encrypted copies in the region you choose.'],['How do I request a refund?','Contact us within 30 days of purchase with your order number.'],['Is there a student or non-profit discount?','Yes, 40% off. Send us a short note from your organization email.']];return '<div class="pn"><h2 class="bar">Support</h2><h3 style="margin:0">Frequently asked questions</h3>'+q.map(function(x){return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</div><div class="pn"><h2 class="bar">Contact us</h2><form onsubmit="return sup(event)"><div class="two"><div><label for="sn">Name</label><input id="sn" required></div><div><label for="se">Email</label><input id="se" type="email" required></div></div><label for="st">Topic</label><select id="st"><option>Installation</option><option>Billing</option><option>Bug report</option><option>Other</option></select><label for="sm">Message</label><textarea id="sm" rows="4" required></textarea><p style="margin:12px 0 0"><button class="btn p" type="submit">Send message</button></p></form><div id="so"></div><p style="color:var(--mut);font-size:13px">Support@brightlane.example · Mon–Fri, 9am–6pm</p></div>'},
+about:function(){var T=[['Asha Rao','CEO',212],['Tom Berg','Engineering',160],['Lena Cho','Design',28],['Omar Ali','Support',280]];return '<div class="pn"><h2 class="bar">About Brightlane</h2><p>Brightlane Software builds practical tools for teams of 2 to 200 people. We believe planning software should take minutes to learn, so each product does one job well and works with the others.</p><p>Brightlane Software is a sample company created for this demonstration.</p><h3>Our journey</h3><ul class="tl"><li><b>2018</b>Two founders release Lane Planner 1.0.</li><li><b>2020</b>Lane Charts launches with Excel import.</li><li><b>2023</b>Lane Sync adds encrypted file sync.</li><li><b>2026</b>Lane Suite 4 reaches 120,000 users in 60 countries.</li></ul></div><div class="pn"><h2 class="bar">Team</h2><div class="team">'+T.map(function(t){return '<div><i style="background:hsl('+t[2]+' 55% 40%)">'+t[0].split(' ').map(function(w){return w[0]}).join('')+'</i><b>'+t[0]+'</b><br>'+t[1]+'</div>'}).join('')+'</div></div>'}};
+var NAV=['home','products','download','buy','support','about'],NL={home:'Home',products:'Products',download:'Download',buy:'Buy Now',support:'Support',about:'About'};
+$('#nav').insertAdjacentHTML('afterbegin',NAV.map(function(n){return '<a href="#'+n+'" data-p="'+n+'">'+NL[n]+'</a>'}).join(''));
+function go(){var h=(location.hash||'#home').slice(1);if(!pages[h])h='home';$('#view').innerHTML=pages[h]();document.querySelectorAll('nav.m a').forEach(function(a){a.classList.toggle('on',a.dataset.p==h)});document.title=NL[h]+' – Brightlane Software';$('#lk').value=location.href.split('#')[0]+'#'+h;if(h=='buy')tot();window.scrollTo(0,0)}
+function srch(e){e.preventDefault();filt=$('#q').value.trim().toLowerCase();if(location.hash=='#products')go();else location.hash='#products';return false}
+function toast(m){var t=$('#ts');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(function(){t.style.display='none'},2600)}
+function dl(i){toast('Sample download: '+$('#dp').value+' for '+DL[i][0]+' (no real file)')}
+function tot(){var p=P.filter(function(x){return x.id==$('#bp').value})[0],n=Math.max(1,+$('#bs').value||1);$('#bt').textContent='$'+(p.pr*n*$('#bc').value).toFixed(2)}
+function ord(e){e.preventDefault();$('#oo').innerHTML='<div class="ok"><b>Order received.</b> Thank you, '+$('#bn').value.replace(/</g,'')+'. Order number BL-'+(100000+Math.floor(Math.random()*899999))+'. This is a sample, so no license key or payment was created.</div>';return false}
+function sup(e){e.preventDefault();$('#so').innerHTML='<div class="ok"><b>Message sent.</b> Ticket #'+(4000+Math.floor(Math.random()*999))+'. We usually reply within one business day.</div>';return false}
+function cp(){try{navigator.clipboard.writeText($('#lk').value).then(function(){toast('Link copied')},function(){$('#lk').select()})}catch(x){$('#lk').select()}}
+var tmr=null,sec=0;
+$('#pl').onclick=function(){var b=this;if(tmr){clearInterval(tmr);tmr=null;b.classList.remove('on');return}b.classList.add('on');tmr=setInterval(function(){sec=(sec+1)%43;$('#pg').style.width=(sec/42*100)+'%';$('#tm').textContent='0:'+(sec<10?'0':'')+sec;document.querySelectorAll('#bars rect').forEach(function(r,i){var h=20+((sec*7+i*23)%45);r.setAttribute('height',h);r.setAttribute('y',80-h)})},1000)};
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')}});
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>
